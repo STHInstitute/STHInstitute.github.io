@@ -146,7 +146,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/2026/08/29/%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E5%A4%A9%E6%A2%AF%E7%A7%91%E5%AD%A6%E9%99%A2%EF%BC%81/" data-id="cuidT6JVGJxMt1gbyk4jIIS55" data-title="欢迎来到天梯科学院！" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/2026/08/29/%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E5%A4%A9%E6%A2%AF%E7%A7%91%E5%AD%A6%E9%99%A2%EF%BC%81/" data-id="cuidyXK69pZK6PQNkeT4HeWD7" data-title="欢迎来到天梯科学院！" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -304,10 +304,48 @@
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np </span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt </span><br><span class="line">t=np.linspace(<span class="number">0</span>,<span class="number">5</span>,<span class="number">100</span>)</span><br><span class="line">g=<span class="number">9.8</span></span><br><span class="line">h=<span class="number">0.5</span>*g*t**<span class="number">2</span></span><br><span class="line">plt.plot(t,h,color=<span class="string">&#x27;blue&#x27;</span>,linestyle=<span class="string">&#x27;-&#x27;</span>,linewidth=<span class="string">&#x27;2&#x27;</span>)</span><br><span class="line">plt.xlabel(<span class="string">&quot;Time t/s&quot;</span>)</span><br><span class="line">plt.ylabel(<span class="string">&quot;Distance h/m&quot;</span>)</span><br><span class="line">plt.title(<span class="string">&quot;Free Fall&quot;</span>)</span><br><span class="line">plt.grid(<span class="literal">True</span>) <span class="comment"># 加上网格</span></span><br></pre></td></tr></table></figure>
 <img src="/images/从零开始的AI学习/屏幕截图 2026-11-15 170540.png" alt="图2.3.7" width="60%">
 
+<h2 id="第三节-机器学习的基础逻辑"><a href="#第三节-机器学习的基础逻辑" class="headerlink" title="第三节 机器学习的基础逻辑"></a>第三节 机器学习的基础逻辑</h2><p>这一节，我们来看看什么叫做所谓的“ 机器学习 ”。</p>
+<h3 id="3-1-何谓机器学习？"><a href="#3-1-何谓机器学习？" class="headerlink" title="3.1 何谓机器学习？"></a>3.1 何谓机器学习？</h3><p>假设你正在做物理实验，测量弹簧的受力x和对应的伸长量y。由于实验仪器的误差和读数偏差，你得到的一组数据点不会完美的落在一条直线上。在传统的物理实验中，你可以用一根直尺，凭借肉眼“画一条最贴合这些点的直线”，其方程为：</p>
+<div class="katex-block"> y=kx+b </div>
+在机器学习中，这个直线方程被称为模型（Model），而k和b被称为参数（Parameters）。
+
+<p>机器学习的核心任务就是：根据实验数据，找到最合适的k和b来拟合它。</p>
+<h3 id="3-2-损失函数"><a href="#3-2-损失函数" class="headerlink" title="3.2 损失函数"></a>3.2 损失函数</h3><p>为了达到这一目的，我们需要定义一个数学指标来衡量每一组{k,b}的好坏。</p>
+<p>对于每一个数据点<span class="katex-inline"> x_i </span>，对应的真实值为<span class="katex-inline"> y_i </span>，而模型给出的预测值为<span class="katex-inline"> \hat{y_i}&#x3D;kx_i+b </span>。它们之间的差值为<span class="katex-inline"> y_i-\hat{y_i} </span>。</p>
+<p>为了消除正负误差相互抵消的问题，以及放大那些偏差过远的异常点，数学家们将它们的的误差平方求和，再求平均，得到了均方误差（Mean Squared Error, MSE）。在机器学习中，它被称为损失函数（Loss Function）:</p>
+<div class="katex-block">Loss(k,b)=\frac{1}{N} \sum\limits_{i=1}^{N}(y_i-(kx_i+b))^2</div>
+Loss越小，说明拟合效果越好。因此，寻找最佳k和b的过程，在数学上就变为一个求极值问题：寻找一对{k，b}使得Loss函数的值最小。
+
+<h3 id="3-3-梯度下降算法"><a href="#3-3-梯度下降算法" class="headerlink" title="3.3 梯度下降算法"></a>3.3 梯度下降算法</h3><p>对于简单的一元线性回归，我们其实可以通过令偏导数为0直接得到答案（正规方程）。但在实际的AI任务中，数据量极大，模型及其复杂，直接求解是不可能的。计算机使用一种基于微积分直觉的迭代方法——梯度下降算法（Gradient Descent）。</p>
+<p>即，沿着损失函数梯度下降的方向，一步步迭代更新参数，最终找到函数的极小值点。就比如一个山顶上的人要到达山谷，与此同时他失去了一些观测手段，唯一能做的就是比较脚下路面的倾斜程度，然后向着地势较低的方向走去，重复这一过程，最终便可到达谷底。</p>
+<p>在数学上，我们首先要求出Loss函数对k和b的偏导数：</p>
+<div class="katex-block">\frac{\partial Loss(k,b)}{\partial k}=\frac{2}{N} \sum\limits_{i=1}^{N}(y_{预测}-y_{真实}) \cdot x</div>
+<div class="katex-block">\frac{\partial Loss(k,b)}{\partial b}=\frac{2}{N} \sum\limits_{i=1}^{N}(y_{预测}-y_{真实}) </div>
+然后，让参数向梯度的反方向更新：
+<div class="katex-block">k_{新}=k_{旧}-\alpha\frac{\partial Loss}{\partial k}</div>
+<div class="katex-block">b_{新}=b_{旧}-\alpha\frac{\partial Loss}{\partial b}</div>
+这里，<span class="katex-inline">\alpha</span>被称为学习率（Learning Rate），它决定了你每次迈出的步子有多大。步子太大容易跨过谷底，步子太小下山太慢。
+
+<h3 id="3-4-代码实现"><a href="#3-4-代码实现" class="headerlink" title="3.4 代码实现"></a>3.4 代码实现</h3><p>下面我们来看一个例子：</p>
+<p>首先，我们假设真实的物理规律是<span class="katex-inline">y&#x3D;3x+2</span>，我们生成50个数据点，并加入一些噪声来模拟实验测量的误差：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line">np.random.seed(<span class="number">42</span>) <span class="comment"># 固定实验随机数种子</span></span><br><span class="line">x=np.linspace(<span class="number">0</span>,<span class="number">10</span>,<span class="number">50</span>)</span><br><span class="line">y_true=<span class="number">3</span>*x+<span class="number">2</span> <span class="comment"># 真实的物理规律</span></span><br><span class="line">y=y_true+np.random.randn(<span class="number">50</span>)*<span class="number">2.0</span> <span class="comment"># 实验结果：真实值+加入均值为0，标准差为2的正态分布噪声</span></span><br><span class="line"><span class="comment"># 绘制散点图查看数据</span></span><br><span class="line">plt.scatter(x,y,label=<span class="string">&quot;Experimental Data&quot;</span>)</span><br><span class="line">plt.xlabel(<span class="string">&quot;x&quot;</span>)</span><br><span class="line">plt.ylabel(<span class="string">&quot;y&quot;</span>)</span><br><span class="line">plt.legend()</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+<img src="/images/从零开始的AI学习/屏幕截图 2026-12-04 151646.png" alt="图3.4.1" width="60%">
+我们假装完全不知道答案，先随便猜一个初始值：
+
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 猜测的初始值：</span></span><br><span class="line">k=<span class="number">0.0</span></span><br><span class="line">b=<span class="number">0.0</span></span><br><span class="line">learning_rate=<span class="number">0.01</span> <span class="comment">#学习率</span></span><br><span class="line">epochs=<span class="number">1000</span> <span class="comment"># 迭代次数</span></span><br><span class="line">N=<span class="built_in">len</span>(x) <span class="comment"># 数据点总数</span></span><br><span class="line">loss_history=[] <span class="comment"># 用于记录每次迭代的Loss值</span></span><br></pre></td></tr></table></figure>
+<p>进行迭代计算：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(epochs):</span><br><span class="line">    <span class="comment"># 第一步：计算当前参数的预测值</span></span><br><span class="line">    y_pred=k*x+b</span><br><span class="line">    <span class="comment"># 第二步：计算当前的均方误差(loss)</span></span><br><span class="line">    loss=np.mean((y_pred-y)**<span class="number">2</span>)</span><br><span class="line">    loss_history.append(loss)</span><br><span class="line">    <span class="comment"># 第三步：求偏导数</span></span><br><span class="line">    dk=(<span class="number">2</span>/N)*np.<span class="built_in">sum</span>((y_pred-y)*x)</span><br><span class="line">    db=(<span class="number">2</span>/N)*np.<span class="built_in">sum</span>(y_pred-y)</span><br><span class="line">    <span class="comment"># 第四步：更新参数</span></span><br><span class="line">    k=k-learning_rate*dk</span><br><span class="line">    b=b-learning_rate*db</span><br></pre></td></tr></table></figure>
+
+<p>输出结果：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;训练得到的结果为k=<span class="subst">&#123;k:<span class="number">.4</span>f&#125;</span>,b=<span class="subst">&#123;b:<span class="number">.4</span>f&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;真实值：k=3.0000，b=2.0000&quot;</span>)</span><br><span class="line"><span class="comment"># 绘制拟合结果</span></span><br><span class="line">plt.scatter(x,y,label=<span class="string">&quot;Experimental Data&quot;</span>)</span><br><span class="line">plt.plot(x,k*x +b,color=<span class="string">&#x27;red&#x27;</span>,linewidth=<span class="number">2</span>,label=<span class="string">f&quot;Fitted Line: y=<span class="subst">&#123;k:<span class="number">.2</span>f&#125;</span>x+<span class="subst">&#123;b:<span class="number">.2</span>f&#125;</span>&quot;</span>)</span><br><span class="line">plt.xlabel(<span class="string">&quot;x&quot;</span>)</span><br><span class="line">plt.ylabel(<span class="string">&quot;y&quot;</span>)</span><br><span class="line">plt.legend()</span><br><span class="line">plt.show()</span><br><span class="line"><span class="comment"># 绘制Loss下降曲线</span></span><br><span class="line">plt.plot(loss_history, color=<span class="string">&#x27;green&#x27;</span>)</span><br><span class="line">plt.xlabel(<span class="string">&quot;Epoch&quot;</span>)</span><br><span class="line">plt.ylabel(<span class="string">&quot;Loss&quot;</span>)</span><br><span class="line">plt.title(<span class="string">&quot;Loss Reduction Curve&quot;</span>)</span><br><span class="line">plt.grid(<span class="literal">True</span>)</span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+<img src="/images/从零开始的AI学习/屏幕截图 2026-12-04 154524.png" alt="图3.4.2" width="60%">
+<img src="/images/从零开始的AI学习/图3.4.1.png" alt="图3.4.3" width="60%">
+<img src="/images/从零开始的AI学习/图3.4.2.png" alt="图3.4.4" width="60%">
+可以看到，在图3.4.4中，Loss曲线在0处急速下降，然后迅速地接近平缓。另外，可以若将变量"learning_rate"的值改为0.1或更高，会发现k，b的值会变为无穷，在较大的值处Loss函数也会变为无穷，这种现象称为梯度爆炸。也就是说我们的步子迈的太大了，直接跨过谷底，越走越高了。
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/AIlearn-0/" data-id="cuid7CTUJ6KYUFUJp73xi9Q0P" data-title="从零开始的AI学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/AIlearn-0/" data-id="cuidePAIINqcUiW1kb1zCijLP" data-title="从零开始的AI学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -350,7 +388,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/math-physics-2/" data-id="cuidYxNUX5bIWtlz6egYFVIZP" data-title="数学物理方法2笔记" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/math-physics-2/" data-id="cuidzEnJU4ssQXVtpcX4z3HnG" data-title="数学物理方法2笔记" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -910,7 +948,7 @@ H=J(\vec{S_{1}} \cdot \vec{S_{2}}+\vec{S_{2}} \cdot \vec{S_{3}})
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/matlabapp-theoryphy/" data-id="cuidwSCWjH16wOE-Ksfw67YuM" data-title="MATLAB及其在理论物理学中的应用" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/matlabapp-theoryphy/" data-id="cuidc25JDEKEquaNXv7kUi_YL" data-title="MATLAB及其在理论物理学中的应用" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1053,7 +1091,7 @@ R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/2026/08/31/%E8%BF%99%E6%98%AF%E4%B8%80%E7%AF%87%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/" data-id="cuid0yU0leRsHXQX9hSHTS1GQ" data-title="这是一篇测试文章" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/2026/08/31/%E8%BF%99%E6%98%AF%E4%B8%80%E7%AF%87%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/" data-id="cuidnYWf21F3SFL_p6joVH1Ud" data-title="这是一篇测试文章" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1101,7 +1139,7 @@ R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/2026/08/30/%E7%BD%91%E7%AB%99%E6%97%A5%E5%BF%97/" data-id="cuidLcZ5n-leGdNoJLmTWDXg3" data-title="网站日志" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/2026/08/30/%E7%BD%91%E7%AB%99%E6%97%A5%E5%BF%97/" data-id="cuidaRcT5Bc86VicrlKB8vaLw" data-title="网站日志" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
