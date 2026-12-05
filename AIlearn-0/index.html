@@ -40,7 +40,7 @@
 <meta property="og:image" content="https://sthinstitute.github.io/images/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84AI%E5%AD%A6%E4%B9%A0/%E5%9B%BE3.4.1.png">
 <meta property="og:image" content="https://sthinstitute.github.io/images/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84AI%E5%AD%A6%E4%B9%A0/%E5%9B%BE3.4.2.png">
 <meta property="article:published_time" content="2026-11-08T12:07:22.000Z">
-<meta property="article:modified_time" content="2026-12-04T08:00:29.846Z">
+<meta property="article:modified_time" content="2026-12-05T06:18:03.958Z">
 <meta property="article:author" content="RGoH">
 <meta property="article:tag" content="物理">
 <meta name="twitter:card" content="summary">
@@ -323,11 +323,15 @@ Loss越小，说明拟合效果越好。因此，寻找最佳k和b的过程，�
 <img src="/images/从零开始的AI学习/屏幕截图 2026-12-04 154524.png" alt="图3.4.2" width="60%">
 <img src="/images/从零开始的AI学习/图3.4.1.png" alt="图3.4.3" width="60%">
 <img src="/images/从零开始的AI学习/图3.4.2.png" alt="图3.4.4" width="60%">
-可以看到，在图3.4.4中，Loss曲线在0处急速下降，然后迅速地接近平缓。另外，可以若将变量"learning_rate"的值改为0.1或更高，会发现k，b的值会变为无穷，在较大的值处Loss函数也会变为无穷，这种现象称为梯度爆炸。也就是说我们的步子迈的太大了，直接跨过谷底，越走越高了。
+
+<p>可以看到，在图3.4.4中，Loss曲线在0附近急剧下降，然后迅速地接近平缓。<br>另外，可以若将变量”learning_rate”的值改为0.1或更高，会发现k，b的值会变为无穷，在较大的值处Loss函数也会变为无穷，这种现象称为梯度爆炸。也就是说我们的步子迈的太大了，直接跨过谷底，越走越高了。</p>
+<h2 id="第四节-PyTorch与张量"><a href="#第四节-PyTorch与张量" class="headerlink" title="第四节 PyTorch与张量"></a>第四节 PyTorch与张量</h2><h3 id="4-1-PyTorch"><a href="#4-1-PyTorch" class="headerlink" title="4.1 PyTorch"></a>4.1 PyTorch</h3><p>在第三节中，我们利用微积分算出了梯度，并得到了k和b的值。这是机器学习的底层逻辑。</p>
+<p>但是，如果模型变得复杂（比如包含几十层神经元、上百万个参数），手动推导并编写公式计算是及其复杂、难以实现的。因此，我们使用所谓自动求导（Autograd）的学习框架————PyTorch。</p>
+<h3 id="4-2-张量"><a href="#4-2-张量" class="headerlink" title="4.2 张量"></a>4.2 张量</h3>
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/AIlearn-0/" data-id="cuidePAIINqcUiW1kb1zCijLP" data-title="从零开始的AI学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/AIlearn-0/" data-id="cuidL2htkEv7g4aY9YrEjo9oL" data-title="从零开始的AI学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
