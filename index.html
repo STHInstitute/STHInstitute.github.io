@@ -146,7 +146,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/2026/08/29/%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E5%A4%A9%E6%A2%AF%E7%A7%91%E5%AD%A6%E9%99%A2%EF%BC%81/" data-id="cuidA6VE5UsIUOKxnUt2WPb55" data-title="欢迎来到天梯科学院！" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/2026/08/29/%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E5%A4%A9%E6%A2%AF%E7%A7%91%E5%AD%A6%E9%99%A2%EF%BC%81/" data-id="cuidFSrHUut8h8gsCqFGuX3L5" data-title="欢迎来到天梯科学院！" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -374,7 +374,7 @@ Loss越小，说明拟合效果越好。因此，寻找最佳k和b的过程，�
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/AIlearn-0/" data-id="cuidYvYluNCG9eUZw7_zMtMRP" data-title="从零开始的AI学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/AIlearn-0/" data-id="cuidS4SM_pJESZSmDZa5tHcZ-" data-title="从零开始的AI学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -393,7 +393,7 @@ Loss越小，说明拟合效果越好。因此，寻找最佳k和b的过程，�
 </a>
     
   <div class="article-category">
-    <a class="article-category-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a>
+    <a class="article-category-link" href="/categories/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/">课程笔记</a>
   </div>
 
   </div>
@@ -404,7 +404,7 @@ Loss越小，说明拟合效果越好。因此，寻找最佳k和b的过程，�
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/math-physics-2/">数学物理方法2笔记</a>
+      <a class="p-name article-title" href="/math-physics-2/">《数学物理方法Ⅱ》课程笔记</a>
     </h1>
   
 
@@ -417,7 +417,7 @@ Loss越小，说明拟合效果越好。因此，寻找最佳k和b的过程，�
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/math-physics-2/" data-id="cuidP3Ydp26j49R558pzJglnk" data-title="数学物理方法2笔记" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/math-physics-2/" data-id="cuidj8xm7w8z1RtGWERjJGKif" data-title="《数学物理方法Ⅱ》课程笔记" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1009,16 +1009,16 @@ T = -\frac{\hbar^2}{2m\Delta x^2} \begin{pmatrix} -2 & 1 & 0 & 0 & \cdots \\ 1 &
 下面用有限差分结合稀疏矩阵的方法进行数值求解，并与解析解对比。
 离散化思路：将区间<span class="katex-inline"> [0,L]</span>分为N个内部格点，边界处波函数为0，不计入矩阵。格点间距
 <span class="katex-inline"> \Delta x=L/(N+1)</span>。动能算符的二阶导数用中心差分近似，得到三对角矩阵。
-<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">clc;clear;close all;</span><br><span class="line">N=<span class="number">1000</span>;L=<span class="number">1</span>;dx=L/(N+<span class="number">1</span>);hbar=<span class="number">1</span>;m=<span class="number">1</span>;</span><br><span class="line">e=<span class="built_in">ones</span>(N,<span class="number">1</span>);</span><br><span class="line">T=-(hbar^<span class="number">2</span>/(<span class="number">2</span>*m*dx^<span class="number">2</span>))*spdiags([e,<span class="number">-2</span>*e,e],<span class="number">-1</span>:<span class="number">1</span>,N,N);</span><br><span class="line">[V,D]=eigs(T,<span class="number">5</span>,<span class="string">&#x27;smallestabs&#x27;</span>);</span><br><span class="line">E_num=<span class="built_in">sort</span>(<span class="built_in">diag</span>(D)); <span class="comment">% 数值解</span></span><br><span class="line">n=(<span class="number">1</span>:<span class="number">5</span>)&#x27;;</span><br><span class="line">E_exact=n.^<span class="number">2</span>*<span class="built_in">pi</span>^<span class="number">2</span>*hbar^<span class="number">2</span>/(<span class="number">2</span>*m*L^<span class="number">2</span>); <span class="comment">% 解析解</span></span><br><span class="line">fprintf(<span class="string">&#x27;n\t数值\t\t\t解析\t\t\t相对误差\n&#x27;</span>);</span><br><span class="line">fprintf(<span class="string">&#x27;----------------------------------------\n&#x27;</span>);</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:<span class="number">5</span></span><br><span class="line">    rel_err=<span class="built_in">abs</span>(E_num(<span class="built_in">i</span>)-E_exact(<span class="built_in">i</span>))/E_exact(<span class="built_in">i</span>);</span><br><span class="line">    fprintf(<span class="string">&#x27;%d\t%.6f\t%.6f\t%.2e\n&#x27;</span>,<span class="built_in">i</span>,E_num(<span class="built_in">i</span>),E_exact(<span class="built_in">i</span>),rel_err);</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
-运行结果如下：
-<img src="/images/MATLAB及其在理论物理学中的应用/屏幕截图 2026-12-05 164831.png" alt="图5.5.1" width="50%">
-数值解与解析解高度吻合，相对误差均在<span class="katex-inline">  10^{-5} </span> 以下，这来自有限差分的离散化误差，量级为<span class="katex-inline"> O(\Delta x) </span> 。
-我们还可以画出前6个本征波函数:
-<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> k=<span class="number">1</span>:<span class="number">6</span></span><br><span class="line">    subplot(<span class="number">2</span>,<span class="number">3</span>,k);</span><br><span class="line">    <span class="built_in">psi</span>=[<span class="number">0</span>;V(:,k);<span class="number">0</span>];</span><br><span class="line">    <span class="built_in">plot</span>(x,<span class="built_in">psi</span>,<span class="string">&#x27;LineWidth&#x27;</span>,<span class="number">1.5</span>);</span><br><span class="line">    title([<span class="string">&#x27;n=&#x27;</span> num2str(k)]);</span><br><span class="line">    xlabel(<span class="string">&#x27;x&#x27;</span>);ylabel(<span class="string">&#x27;\psi&#x27;</span>);</span><br><span class="line">    axis tight;</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line">sgtitle(<span class="string">&#x27;一维无限深势阱波函数&#x27;</span>)</span><br></pre></td></tr></table></figure>
-如下：
-<img src="/images/MATLAB及其在理论物理学中的应用/一维无限深势阱.png" alt="图5.5.2" width="70%">
-可以看到，第n个本征态有n-1个节点，与量子力学中的一位束缚态的节点定理一致。
 
+<p>tips:二阶中心差分近似二阶导数（详见《数学物理方法Ⅱ》课程笔记）：</p>
+<div class="katex-block">
+\left.\frac{d^2\psi}{dx^2}\right|_{x_i} \approx \frac{\psi_{i-1} - 2\psi_i + \psi_{i+1}}{\Delta x^2}
+</div>
+
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">clc;clear;close all;</span><br><span class="line">N=<span class="number">1000</span>;L=<span class="number">1</span>;dx=L/(N+<span class="number">1</span>);hbar=<span class="number">1</span>;m=<span class="number">1</span>;</span><br><span class="line">e=<span class="built_in">ones</span>(N,<span class="number">1</span>);</span><br><span class="line">T=-(hbar^<span class="number">2</span>/(<span class="number">2</span>*m*dx^<span class="number">2</span>))*spdiags([e,<span class="number">-2</span>*e,e],<span class="number">-1</span>:<span class="number">1</span>,N,N);</span><br><span class="line">[V,D]=eigs(T,<span class="number">5</span>,<span class="string">&#x27;smallestabs&#x27;</span>);</span><br><span class="line">E_num=<span class="built_in">sort</span>(<span class="built_in">diag</span>(D)); <span class="comment">% 数值解</span></span><br><span class="line">n=(<span class="number">1</span>:<span class="number">5</span>)&#x27;;</span><br><span class="line">E_exact=n.^<span class="number">2</span>*<span class="built_in">pi</span>^<span class="number">2</span>*hbar^<span class="number">2</span>/(<span class="number">2</span>*m*L^<span class="number">2</span>); <span class="comment">% 解析解</span></span><br><span class="line">fprintf(<span class="string">&#x27;n\t数值\t\t\t解析\t\t\t相对误差\n&#x27;</span>);</span><br><span class="line">fprintf(<span class="string">&#x27;----------------------------------------\n&#x27;</span>);</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:<span class="number">5</span></span><br><span class="line">    rel_err=<span class="built_in">abs</span>(E_num(<span class="built_in">i</span>)-E_exact(<span class="built_in">i</span>))/E_exact(<span class="built_in">i</span>);</span><br><span class="line">    fprintf(<span class="string">&#x27;%d\t%.6f\t%.6f\t%.2e\n&#x27;</span>,<span class="built_in">i</span>,E_num(<span class="built_in">i</span>),E_exact(<span class="built_in">i</span>),rel_err);</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
+<p>运行结果如下：<br><img src="/images/MATLAB及其在理论物理学中的应用/屏幕截图 2026-12-05 164831.png" alt="图5.5.1" width="50%"><br>数值解与解析解高度吻合，相对误差均在<span class="katex-inline">  10^{-5} </span> 以下，这来自有限差分的离散化误差，量级为<span class="katex-inline"> O(\Delta x) </span> 。<br>我们还可以画出前6个本征波函数:</p>
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> k=<span class="number">1</span>:<span class="number">6</span></span><br><span class="line">    subplot(<span class="number">2</span>,<span class="number">3</span>,k);</span><br><span class="line">    <span class="built_in">psi</span>=[<span class="number">0</span>;V(:,k);<span class="number">0</span>];</span><br><span class="line">    <span class="built_in">plot</span>(x,<span class="built_in">psi</span>,<span class="string">&#x27;LineWidth&#x27;</span>,<span class="number">1.5</span>);</span><br><span class="line">    title([<span class="string">&#x27;n=&#x27;</span> num2str(k)]);</span><br><span class="line">    xlabel(<span class="string">&#x27;x&#x27;</span>);ylabel(<span class="string">&#x27;\psi&#x27;</span>);</span><br><span class="line">    axis tight;</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line">sgtitle(<span class="string">&#x27;一维无限深势阱波函数&#x27;</span>)</span><br></pre></td></tr></table></figure>
+<p>如下：<br><img src="/images/MATLAB及其在理论物理学中的应用/一维无限深势阱.png" alt="图5.5.2" width="90%"><br>可以看到，第n个本征态有n-1个节点，与量子力学中的一位束缚态的节点定理一致。</p>
 <p><strong>例题10</strong>. 一维谐振子</p>
 <p>考虑势能<span class="katex-inline"> V(x)&#x3D;\frac{1}{2} m \omega^2 x^2 </span>的一维谐振子，其解析能级为：</p>
 <div class="katex-block"> E_n=\hbar\omega\left(n+\frac{1}{2}\right),\quad n=0,1,2,\ldots </div>
@@ -1053,10 +1053,88 @@ V(x)=
 <figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">clear;clc;close all;</span><br><span class="line">N=<span class="number">1000</span>;t=<span class="number">1</span>;a=<span class="number">1</span>;</span><br><span class="line">e=<span class="built_in">ones</span>(N,<span class="number">1</span>);</span><br><span class="line">H=-t*spdiags([e,<span class="number">0</span>*e,e],[<span class="number">-1</span>,<span class="number">0</span>,<span class="number">1</span>],N,N);</span><br><span class="line"><span class="comment">% 对于周期性边界条件，补上(1,N)和(N,1)位置的元素</span></span><br><span class="line">H(<span class="number">1</span>,N)=-t;H(N,<span class="number">1</span>)=-t;</span><br><span class="line">E_num=<span class="built_in">sort</span>(eig(full(H)));</span><br><span class="line">k=<span class="number">2</span>*<span class="built_in">pi</span>*(<span class="number">0</span>:N<span class="number">-1</span>)/(N*a);</span><br><span class="line">E_exact=<span class="built_in">sort</span>(<span class="number">-2</span>*t*<span class="built_in">cos</span>(k*a));</span><br><span class="line">fprintf(<span class="string">&#x27;最大偏差：%.2e\n&#x27;</span>,<span class="built_in">max</span>(<span class="built_in">abs</span>(E_num-E_exact)));</span><br><span class="line"><span class="built_in">plot</span>(<span class="number">1</span>:N,E_num,<span class="string">&#x27;b.&#x27;</span>,<span class="number">1</span>:N,E_exact,<span class="string">&#x27;r-&#x27;</span>);</span><br><span class="line">xlabel(<span class="string">&#x27;能级序号&#x27;</span>);ylabel(<span class="string">&#x27;E&#x27;</span>);</span><br><span class="line"><span class="built_in">legend</span>(<span class="string">&#x27;数值解&#x27;</span>,<span class="string">&#x27;解析解&#x27;</span>);</span><br><span class="line">title(<span class="string">&#x27;一维紧束缚模型能谱&#x27;</span>);</span><br></pre></td></tr></table></figure>
 <img src="/images/MATLAB及其在理论物理学中的应用/一维紧束缚模型.png" alt="图5.6.3" width="50%">
 
+<h2 id="第六节-一维定态Schrodinger方程求解器"><a href="#第六节-一维定态Schrodinger方程求解器" class="headerlink" title="第六节 一维定态Schrödinger方程求解器"></a>第六节 一维定态Schrödinger方程求解器</h2><p>Schrödinger方程在量子力学中是重要的，其在坐标表象中的形式如下：</p>
+<div class="katex-block"> i\hbar\frac{\partial}{\partial t}\Psi(\mathbf{r},t)=\hat{H}\Psi(\mathbf{r},t) </div>
+其中，<div class="katex-block"> \hat{H}=-\frac{\hbar^2}{2m}\nabla^2+V(\mathbf{r},t) </div>为单粒子在势场<span class="katex-inline"> V(\mathbf{r},t)</span> 下的哈密顿算符。
+于是，含时薛定谔方程为：
+<div class="katex-block"> i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\hbar^2}{2m}\nabla^2\Psi+V(\mathbf{r},t)\Psi </div>
+若势场不显含时间，分离变量<span class="katex-inline">\Psi(\mathbf{r},t)=\psi(\mathbf{r})e^{-iEt/\hbar}</span>，便得到了定态薛定谔方程：
+<div class="katex-block"> -\frac{\hbar^2}{2m}\nabla^2\psi+V(\mathbf{r})\psi=E\psi </div>
+一维形式：
+<div class="katex-block"> -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\psi=E\psi </div>
+
+<p>作为第一章的最后一节，我们来运用所学的知识编写一个函数文件——一维薛定谔方程求解器。</p>
+<h3 id="6-1-一维定态薛定谔方程求解器"><a href="#6-1-一维定态薛定谔方程求解器" class="headerlink" title="6.1 一维定态薛定谔方程求解器"></a>6.1 一维定态薛定谔方程求解器</h3><p>首先，我们来看看我们要写的是一个怎样的函数。</p>
+<p>当我们输入势能函数<span class="katex-inline">V(x)</span>，并限制求解的空间范围<span class="katex-inline">[x_{min},x_{max}]</span>时，我们期望得到该势场下Schrödinger方程的本征态和本征值。当然，我们往往只需要前<span class="katex-inline">k</span>个。除此之外，再加上我们所划分的格点数<span class="katex-inline">N</span>，即一共5个变量。</p>
+<p>在输出时，除了前<span class="katex-inline">k</span>个本征值<span class="katex-inline">E</span>(一个<span class="katex-inline">k \times 1</span>的列向量)和本征函数<span class="katex-inline">\psi</span>(一个<span class="katex-inline">N\times k</span>的矩阵，列空间即本征函数族)，我们还需要格点所对应的坐标数组<span class="katex-inline">x</span>用于画本征函数的图像<span class="katex-inline">x-\psi_n(x)</span>。</p>
+<p>总之，我们所要得到的函数结构如下：</p>
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[E,<span class="built_in">psi</span>,x]=Schsolve1d(V,xmin,xmax,N,k)</span><br></pre></td></tr></table></figure>
+<p>当然，你可以给这一个函数取任意你喜欢的名称。</p>
+<p>现在，我们来看看如何实现这一函数：</p>
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="params">[E,psi,x]</span>=<span class="title">Schsolve1d</span><span class="params">(V,xmin,xmax,k,N)</span></span></span><br><span class="line">    hbar=<span class="number">1</span>;m=<span class="number">1</span>;</span><br><span class="line">    x=<span class="built_in">linspace</span>(xmin,xmax,N)&#x27;;</span><br><span class="line">    dx=x(<span class="number">2</span>)-x(<span class="number">1</span>);</span><br><span class="line">    <span class="comment">% 动能矩阵</span></span><br><span class="line">    e=<span class="built_in">ones</span>(N,<span class="number">1</span>);</span><br><span class="line">    T=-(hbar^<span class="number">2</span>/(<span class="number">2</span>*m*dx^<span class="number">2</span>))*spdiags([e,<span class="number">-2</span>*e,e],<span class="number">-1</span>:<span class="number">1</span>,N,N);</span><br><span class="line">    <span class="comment">% 势能矩阵</span></span><br><span class="line">    V=spdiags(V(x),<span class="number">0</span>,N,N);</span><br><span class="line">    <span class="comment">% 哈密顿算符</span></span><br><span class="line">    H=T+V;</span><br><span class="line">    <span class="comment">% 求解前k个本征态</span></span><br><span class="line">    [<span class="built_in">psi</span>,D]=eigs(H,k,<span class="string">&#x27;smallestabs&#x27;</span>);</span><br><span class="line">    E=<span class="built_in">diag</span>(D);</span><br><span class="line">    <span class="comment">% 排序</span></span><br><span class="line">    [E,idx]=<span class="built_in">sort</span>(E);</span><br><span class="line">    <span class="built_in">psi</span>=<span class="built_in">psi</span>(:,idx);</span><br><span class="line">    <span class="comment">% 归一化</span></span><br><span class="line">    <span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:k</span><br><span class="line">        <span class="built_in">psi</span>(:,<span class="built_in">i</span>)=<span class="built_in">psi</span>(:,<span class="built_in">i</span>)/<span class="built_in">sqrt</span>(sum(<span class="built_in">abs</span>(<span class="built_in">psi</span>(:,<span class="built_in">i</span>)).^<span class="number">2</span>)*dx);</span><br><span class="line">    <span class="keyword">end</span></span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
+<p>可以看到，这个函数是没有处理边界条件的，它假设在xmin和xmax处已经趋于零，因此，我们所取的空间范围应该足够大。</p>
+<p>将其保存为函数文件(函数文件的名称要与函数的名称一致)，这样我们就可以很方便地调用它了。</p>
+<p>下面，我们用这一个求解器解决几个经典的模型。</p>
+<h3 id="6-2-一维无限深势阱"><a href="#6-2-一维无限深势阱" class="headerlink" title="6.2 一维无限深势阱"></a>6.2 一维无限深势阱</h3><p>在例题9中我们已经求解了一维无限深势阱：</p>
+<div class="katex-block"> E_n=\frac{n^2\pi^2\hbar^2}{2mL^2},\quad n=1,2,3,\ldots </div>
+现在，我们来直接调用一维定态薛定谔方程求解器求解并与解析解对比：
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">clear;clc;close all;</span><br><span class="line">L=<span class="number">1</span>;m=<span class="number">1</span>;hbar=<span class="number">1</span>;</span><br><span class="line">V=@(x)<span class="built_in">zeros</span>(<span class="built_in">size</span>(x)); <span class="comment">% 考虑势阱内V=0</span></span><br><span class="line">[E,<span class="built_in">psi</span>,x]=Schsolve1d(V,<span class="number">0</span>,L,<span class="number">5</span>,<span class="number">1000</span>); <span class="comment">% 调用求解器函数 </span></span><br><span class="line">n=(<span class="number">1</span>:<span class="number">5</span>)&#x27;;</span><br><span class="line">E_exact=n.^<span class="number">2</span>*<span class="built_in">pi</span>^<span class="number">2</span>*hbar^<span class="number">2</span>/(<span class="number">2</span>*m*L^<span class="number">2</span>); <span class="comment">% 解析解</span></span><br><span class="line">fprintf(<span class="string">&#x27;n\t数值\t\t\t解析\t\t\t相对误差\n&#x27;</span>);</span><br><span class="line">fprintf(<span class="string">&#x27;----------------------------------------\n&#x27;</span>);</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:<span class="number">5</span></span><br><span class="line">    rel_err=<span class="built_in">abs</span>(E(<span class="built_in">i</span>)-E_exact(<span class="built_in">i</span>))/E_exact(<span class="built_in">i</span>);</span><br><span class="line">    fprintf(<span class="string">&#x27;%d\t%.6f\t%.6f\t%.2e\n&#x27;</span>,<span class="built_in">i</span>,E(<span class="built_in">i</span>),E_exact(<span class="built_in">i</span>),rel_err);</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
+<img src="/images/MATLAB及其在理论物理学中的应用/屏幕截图 2026-12-15 122924.png" alt="图6.2.1" width="50%">
+可以看到，精度约<span class="katex-inline">10^{-3}</span>。我们可以画出前几个波函数：
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">figure</span>;</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:<span class="number">3</span></span><br><span class="line">    subplot(<span class="number">1</span>,<span class="number">3</span>,<span class="built_in">i</span>);</span><br><span class="line">    <span class="built_in">plot</span>(x, <span class="built_in">psi</span>(:,<span class="built_in">i</span>),<span class="string">&#x27;LineWidth&#x27;</span>,<span class="number">1.5</span>);</span><br><span class="line">    title([<span class="string">&#x27;n=&#x27;</span> num2str(<span class="built_in">i</span>)]);</span><br><span class="line">    xlabel(<span class="string">&#x27;x&#x27;</span>);ylabel(<span class="string">&#x27;\psi&#x27;</span>);</span><br><span class="line">    axis tight;</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
+<img src="/images/MATLAB及其在理论物理学中的应用/Schsolve1eg1.png" alt="图6.2.2" width="80%">
+
+<h3 id="6-3-一维谐振子势"><a href="#6-3-一维谐振子势" class="headerlink" title="6.3 一维谐振子势"></a>6.3 一维谐振子势</h3><p>另一个经典的模型是例题10中的一维谐振子：</p>
+<div class="katex-block"> \hat{H}=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+\frac{1}{2} m \omega^2 x^2 </div>
+其解析解为：
+<div class="katex-block"> E_n=\hbar\omega\left(n+\frac{1}{2}\right),\quad n=0,1,2,\ldots </div>
+我们来调用求解器求解并与解析解对比：
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">clear;clc;close all;</span><br><span class="line">hbar=<span class="number">1</span>;omega=<span class="number">1</span>;m=<span class="number">1</span>;</span><br><span class="line">V=@(x)<span class="number">0.5</span>*omega^<span class="number">2</span>*x.^<span class="number">2</span>;</span><br><span class="line">[E,<span class="built_in">psi</span>,x]=Schsolve1d(V,<span class="number">-6</span>,<span class="number">6</span>,<span class="number">6</span>,<span class="number">1000</span>); <span class="comment">% 调用求解器函数 </span></span><br><span class="line">n=(<span class="number">0</span>:<span class="number">5</span>)&#x27;;</span><br><span class="line">E_exact=hbar*omega*(n+<span class="number">0.5</span>); <span class="comment">% 解析解</span></span><br><span class="line">fprintf(<span class="string">&#x27;n\t数值\t\t\t解析\t\t\t相对误差\n&#x27;</span>);</span><br><span class="line">fprintf(<span class="string">&#x27;----------------------------------------\n&#x27;</span>);</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span> =<span class="number">1</span>:<span class="number">6</span></span><br><span class="line">    rel_err=<span class="built_in">abs</span>(E(<span class="built_in">i</span>)-E_exact(<span class="built_in">i</span>))/E_exact(<span class="built_in">i</span>);</span><br><span class="line">    fprintf(<span class="string">&#x27;%d\t%.6f\t%.6f\t%.2e\n&#x27;</span>,<span class="built_in">i</span>, E(<span class="built_in">i</span>),E_exact(<span class="built_in">i</span>),rel_err);</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"><span class="built_in">figure</span>;</span><br><span class="line">sgtitle(<span class="string">&#x27;一维谐振子本征波函数&#x27;</span>);</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:<span class="number">6</span></span><br><span class="line">    subplot(<span class="number">2</span>,<span class="number">3</span>,<span class="built_in">i</span>);</span><br><span class="line">    <span class="built_in">plot</span>(x, <span class="built_in">psi</span>(:,<span class="built_in">i</span>),<span class="string">&#x27;LineWidth&#x27;</span>,<span class="number">1.5</span>);</span><br><span class="line">    title([<span class="string">&#x27;n=&#x27;</span> num2str(<span class="built_in">i</span><span class="number">-1</span>)]);</span><br><span class="line">    xlabel(<span class="string">&#x27;x&#x27;</span>);ylabel(<span class="string">&#x27;\psi&#x27;</span>);</span><br><span class="line">    axis tight;</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
+<img src="/images/MATLAB及其在理论物理学中的应用/屏幕截图 2026-12-15 125047.png" alt="图6.3.1" width="60%">
+
+<img src="/images/MATLAB及其在理论物理学中的应用/一维谐振子本征波函数.png" alt="图6.3.2" width="90%">
+
+<h3 id="6-4-δ函数势"><a href="#6-4-δ函数势" class="headerlink" title="6.4 δ函数势"></a>6.4 δ函数势</h3><p>最后，让我们考虑<span class="katex-inline"> \delta </span>函数势：</p>
+<div class="katex-block"> V(x)=-\alpha \delta(x), \quad \alpha>0 </div>
+由束缚态边界条件（波函数在无穷远处趋于零）可以解得唯一的束缚态：
+<div class="katex-block"> E=-\frac{m\alpha^2}{2\hbar^2}, \quad \psi(x)=\sqrt{\kappa}\,e^{-\kappa|x|}, \quad \kappa=\frac{m\alpha}{\hbar^2} </div>
+
+<p>想要用数值得到这一结果，一个很显然的问题是在MATLAB中如何构造这一势能函数的形式。</p>
+<p>首先，根据<span class="katex-inline"> \delta </span>函数的定义：</p>
+<div class="katex-block">
+\delta(x) =
+\begin{cases}
++\infty, & x = 0 \\
+0, & x \neq 0
+\end{cases}
+</div>
+即仅在格点<span class="katex-inline"> x_i </span>才有势能，其他点格点势能为0。
+
+<p>其次，我们考虑<span class="katex-inline"> \delta </span>函数的一个重要性质：</p>
+<div class="katex-block"> \int^{\infty}_{-\infty} \delta (x) dx=1 </div>
+将其离散化为：
+<div class="katex-block"> \sum_{i} \delta_i \Delta x=1 </div>
+即 <span class="katex-inline"> \delta_i=\frac{1}{\Delta x} </span>，故<span class="katex-inline"> -\alpha \delta (x)</span>在格点 <span class="katex-inline"> x_i </span> 上的值为<span class="katex-inline"> -\frac{\alpha}{\Delta x} </span>。
+
+<p>于是，我们可以如此实现：</p>
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">clear;clc;close all;</span><br><span class="line">hbar=<span class="number">1</span>;alpha=<span class="number">1</span>;N=<span class="number">2000</span>;m=<span class="number">1</span>;</span><br><span class="line">xmin=<span class="number">-10</span>;xmax=<span class="number">10</span>;</span><br><span class="line">x_tmp=<span class="built_in">linspace</span>(xmin,xmax,N)&#x27;;</span><br><span class="line">[~,idx0]=<span class="built_in">min</span>(<span class="built_in">abs</span>(x_tmp)); <span class="comment">% 找到离x=0最近的格点索引idx0 </span></span><br><span class="line">dx=x_tmp(<span class="number">2</span>)-x_tmp(<span class="number">1</span>);</span><br><span class="line"><span class="comment">% δ函数势</span></span><br><span class="line">V=@(x) -alpha/dx*((<span class="number">1</span>:N)&#x27;==idx0);</span><br><span class="line">[E,<span class="built_in">psi</span>,x]=Schsolve1d(V,xmin,xmax,<span class="number">10</span>,N);</span><br><span class="line">fprintf(<span class="string">&#x27;数值解束缚态能级：&#x27;</span>);</span><br><span class="line"><span class="built_in">disp</span>(E(E&lt;<span class="number">0</span>)); </span><br><span class="line">fprintf(<span class="string">&#x27;解析解束缚态能级：&#x27;</span>);</span><br><span class="line"><span class="built_in">disp</span>(-m*alpha^<span class="number">2</span>/(<span class="number">2</span>*hbar^<span class="number">2</span>));</span><br><span class="line"><span class="comment">% 画束缚态波函数</span></span><br><span class="line"><span class="built_in">figure</span>;</span><br><span class="line"><span class="built_in">plot</span>(x,<span class="built_in">psi</span>(:,<span class="number">1</span>),<span class="string">&#x27;LineWidth&#x27;</span>,<span class="number">1.5</span>);</span><br><span class="line">xlabel(<span class="string">&#x27;x&#x27;</span>);ylabel(<span class="string">&#x27;\psi&#x27;</span>);</span><br><span class="line">title(<span class="string">&#x27;δ势阱束缚态波函数&#x27;</span>);</span><br></pre></td></tr></table></figure>
+<img src="/images/MATLAB及其在理论物理学中的应用/delta函数束缚态波函数.png" alt="图6.4.1" width="50%">
+
+<p>可以看到，<span class="katex-inline"> \delta </span>势阱的解析解和数值解束缚态能级均为-0.5000，且束缚态波函数在0处一阶导数不连续，这与标准量子力学教材上的结果一致。</p>
+<h3 id="6-5-一维类氢势"><a href="#6-5-一维类氢势" class="headerlink" title="6.5 一维类氢势"></a>6.5 一维类氢势</h3><p>三维氢原子的势能是 <span class="katex-inline"> V(r)&#x3D;-e^2&#x2F;r</span>。降到一维后，最自然的类比是：</p>
+<div class="katex-block"> V(x) = -\frac{1}{|x|} </div> 
+这里，我们取<span class="katex-inline"> e^2=\hbar=m=1 </span> ，这个势在 <span class="katex-inline"> x=0 </span> 处有奇点<span class="katex-inline"> V=-\infty </span> ，对此，一个一般的办法是对其进行正则化，把奇点截断：
+<div class="katex-block"> V(x) = -\frac{1}{|x|+\epsilon} </div>
+其中，<span class="katex-inline"> \epsilon </span> 是一个小正数。离散化后的格点间距 <span class="katex-inline"> \Delta x </span> 必须远小于 <span class="katex-inline"> \epsilon</span> 才可分辨。
+<figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">clear;clc;close all;</span><br><span class="line">N=<span class="number">5000</span>;</span><br><span class="line">epsilon=<span class="number">0.01</span>;</span><br><span class="line">xmin=<span class="number">-50</span>;xmax=<span class="number">50</span>;</span><br><span class="line">V=@(x) <span class="number">-1.</span>/(<span class="built_in">abs</span>(x)+epsilon);</span><br><span class="line">[E,<span class="built_in">psi</span>,x]=Schsolve1d(V,xmin,xmax,<span class="number">10</span>,N);</span><br><span class="line">fprintf(<span class="string">&#x27;前10个能级：\n&#x27;</span>);</span><br><span class="line"><span class="built_in">disp</span>(E);</span><br><span class="line"><span class="built_in">figure</span>;</span><br><span class="line">sgtitle(<span class="string">&#x27;一维类氢势本征波函数&#x27;</span>);</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:<span class="number">4</span></span><br><span class="line">    subplot(<span class="number">2</span>,<span class="number">2</span>,<span class="built_in">i</span>);</span><br><span class="line">    <span class="built_in">plot</span>(x,<span class="built_in">psi</span>(:,<span class="built_in">i</span>),<span class="string">&#x27;LineWidth&#x27;</span>,<span class="number">1.2</span>);</span><br><span class="line">    title([<span class="string">&#x27;E=&#x27;</span> num2str(E(<span class="built_in">i</span>),<span class="string">&#x27;%.4f&#x27;</span>)]);</span><br><span class="line">    xlabel(<span class="string">&#x27;x&#x27;</span>);ylabel(<span class="string">&#x27;\psi&#x27;</span>);</span><br><span class="line">    axis tight;</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
+<img src="/images/MATLAB及其在理论物理学中的应用/一维类氢势波函数.png" alt="图6.5.1" width="80%">
+
+
+
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/matlabapp-theoryphy/" data-id="cuid23K14qCEtRJ7-yyL7II41" data-title="MATLAB及其在理论物理学中的应用" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/matlabapp-theoryphy/" data-id="cuidVlxPavq2MF1Q1Ogbk0bc3" data-title="MATLAB及其在理论物理学中的应用" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1199,7 +1277,7 @@ R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/2026/08/31/%E8%BF%99%E6%98%AF%E4%B8%80%E7%AF%87%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/" data-id="cuida0sXI2pFr9nxUE0adI4fO" data-title="这是一篇测试文章" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/2026/08/31/%E8%BF%99%E6%98%AF%E4%B8%80%E7%AF%87%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0/" data-id="cuidUotIKM5CrnPbQ7nyqnXUG" data-title="这是一篇测试文章" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1247,7 +1325,7 @@ R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/2026/08/30/%E7%BD%91%E7%AB%99%E6%97%A5%E5%BF%97/" data-id="cuidUKflg43J1SGdJ-AsqYCW8" data-title="网站日志" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/2026/08/30/%E7%BD%91%E7%AB%99%E6%97%A5%E5%BF%97/" data-id="cuidzr7AShHeRyx-imas55YJV" data-title="网站日志" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -1269,7 +1347,7 @@ R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} 
   <div class="widget-wrap">
     <h3 class="widget-title">分类</h3>
     <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%85%B3%E4%BA%8E%E8%AF%A5%E7%BD%91%E7%AB%99/">关于该网站</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></li></ul>
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%85%B3%E4%BA%8E%E8%AF%A5%E7%BD%91%E7%AB%99/">关于该网站</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/">课程笔记</a></li></ul>
     </div>
   </div>
 
@@ -1301,7 +1379,7 @@ R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} 
           </li>
         
           <li>
-            <a href="/math-physics-2/">数学物理方法2笔记</a>
+            <a href="/math-physics-2/">《数学物理方法Ⅱ》课程笔记</a>
           </li>
         
           <li>
