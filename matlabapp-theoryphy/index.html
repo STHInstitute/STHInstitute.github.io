@@ -57,7 +57,7 @@
 <meta property="og:image" content="https://sthinstitute.github.io/images/MATLAB%E5%8F%8A%E5%85%B6%E5%9C%A8%E7%90%86%E8%AE%BA%E7%89%A9%E7%90%86%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8/delta%E5%87%BD%E6%95%B0%E6%9D%9F%E7%BC%9A%E6%80%81%E6%B3%A2%E5%87%BD%E6%95%B0.png">
 <meta property="og:image" content="https://sthinstitute.github.io/images/MATLAB%E5%8F%8A%E5%85%B6%E5%9C%A8%E7%90%86%E8%AE%BA%E7%89%A9%E7%90%86%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8/%E4%B8%80%E7%BB%B4%E7%B1%BB%E6%B0%A2%E5%8A%BF%E6%B3%A2%E5%87%BD%E6%95%B0.png">
 <meta property="article:published_time" content="2026-09-12T04:08:15.000Z">
-<meta property="article:modified_time" content="2026-12-15T07:08:11.232Z">
+<meta property="article:modified_time" content="2026-12-15T07:57:58.876Z">
 <meta property="article:author" content="RGoH">
 <meta property="article:tag" content="物理">
 <meta name="twitter:card" content="summary">
@@ -80,8 +80,8 @@
 
   <!-- KaTeX -->
 <!-- KaTeX 直接渲染 HTML 中的公式 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     console.log('🔧 开始渲染 HTML 中的 KaTeX 公式...');
@@ -150,7 +150,10 @@
         <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
       </nav>
       <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://STHInstitute.github.io"></form>
+        <form action="/search/" method="get" accept-charset="UTF-8" class="search-form" role="search">
+          <input type="search" name="q" class="search-form-input" placeholder="搜索" aria-label="搜索">
+          <button type="submit" class="search-form-submit" aria-label="搜索"><i class="fa fa-search" aria-hidden="true"></i></button>
+        </form>
       </div>
     </div>
   </div>
@@ -822,12 +825,12 @@ V(x)=
 
 <img src="/images/MATLAB及其在理论物理学中的应用/一维谐振子本征波函数.png" alt="图6.3.2" width="90%">
 
-<h3 id="6-4-δ函数势"><a href="#6-4-δ函数势" class="headerlink" title="6.4 δ函数势"></a>6.4 δ函数势</h3><p>最后，让我们考虑<span class="katex-inline"> \delta </span>函数势：</p>
+<h3 id="6-4-δ函数势"><a href="#6-4-δ函数势" class="headerlink" title="6.4 δ函数势"></a>6.4 δ函数势</h3><p>考虑<span class="katex-inline"> \delta </span>函数势：</p>
 <div class="katex-block"> V(x)=-\alpha \delta(x), \quad \alpha>0 </div>
 由束缚态边界条件（波函数在无穷远处趋于零）可以解得唯一的束缚态：
 <div class="katex-block"> E=-\frac{m\alpha^2}{2\hbar^2}, \quad \psi(x)=\sqrt{\kappa}\,e^{-\kappa|x|}, \quad \kappa=\frac{m\alpha}{\hbar^2} </div>
 
-<p>想要用数值得到这一结果，一个很显然的问题是在MATLAB中如何构造这一势能函数的形式。</p>
+<p>想要用数值方法得到这一结果，一个很显然的问题是在MATLAB中如何构造这一势能函数的形式。</p>
 <p>首先，根据<span class="katex-inline"> \delta </span>函数的定义：</p>
 <div class="katex-block">
 \delta(x) =
@@ -851,7 +854,7 @@ V(x)=
 <p>可以看到，<span class="katex-inline"> \delta </span>势阱的解析解和数值解束缚态能级均为-0.5000，且束缚态波函数在0处一阶导数不连续，这与标准量子力学教材上的结果一致。</p>
 <h3 id="6-5-一维类氢势"><a href="#6-5-一维类氢势" class="headerlink" title="6.5 一维类氢势"></a>6.5 一维类氢势</h3><p>三维氢原子的势能是 <span class="katex-inline"> V(r)&#x3D;-e^2&#x2F;r</span>。降到一维后，最自然的类比是：</p>
 <div class="katex-block"> V(x) = -\frac{1}{|x|} </div> 
-这里，我们取<span class="katex-inline"> e^2=\hbar=m=1 </span> ，这个势在 <span class="katex-inline"> x=0 </span> 处有奇点<span class="katex-inline"> V=-\infty </span> ，对此，一个一般的办法是对其进行正则化，把奇点截断：
+这里，我们取<span class="katex-inline"> e^2=\hbar=m=1 </span> ，这个势在 <span class="katex-inline"> x=0 </span> 处有奇点<span class="katex-inline"> V=-\infty </span> 。对此，一个一般的办法是对其进行正则化，把奇点截断：
 <div class="katex-block"> V(x) = -\frac{1}{|x|+\epsilon} </div>
 其中，<span class="katex-inline"> \epsilon </span> 是一个小正数。离散化后的格点间距 <span class="katex-inline"> \Delta x </span> 必须远小于 <span class="katex-inline"> \epsilon</span> 才可分辨。
 <figure class="highlight matlab"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">clear;clc;close all;</span><br><span class="line">N=<span class="number">5000</span>;</span><br><span class="line">epsilon=<span class="number">0.01</span>;</span><br><span class="line">xmin=<span class="number">-50</span>;xmax=<span class="number">50</span>;</span><br><span class="line">V=@(x) <span class="number">-1.</span>/(<span class="built_in">abs</span>(x)+epsilon);</span><br><span class="line">[E,<span class="built_in">psi</span>,x]=Schsolve1d(V,xmin,xmax,<span class="number">10</span>,N);</span><br><span class="line">fprintf(<span class="string">&#x27;前10个能级：\n&#x27;</span>);</span><br><span class="line"><span class="built_in">disp</span>(E);</span><br><span class="line"><span class="built_in">figure</span>;</span><br><span class="line">sgtitle(<span class="string">&#x27;一维类氢势本征波函数&#x27;</span>);</span><br><span class="line"><span class="keyword">for</span> <span class="built_in">i</span>=<span class="number">1</span>:<span class="number">4</span></span><br><span class="line">    subplot(<span class="number">2</span>,<span class="number">2</span>,<span class="built_in">i</span>);</span><br><span class="line">    <span class="built_in">plot</span>(x,<span class="built_in">psi</span>(:,<span class="built_in">i</span>),<span class="string">&#x27;LineWidth&#x27;</span>,<span class="number">1.2</span>);</span><br><span class="line">    title([<span class="string">&#x27;E=&#x27;</span> num2str(E(<span class="built_in">i</span>),<span class="string">&#x27;%.4f&#x27;</span>)]);</span><br><span class="line">    xlabel(<span class="string">&#x27;x&#x27;</span>);ylabel(<span class="string">&#x27;\psi&#x27;</span>);</span><br><span class="line">    axis tight;</span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
@@ -862,7 +865,7 @@ V(x)=
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://sthinstitute.github.io/matlabapp-theoryphy/" data-id="cuidVlxPavq2MF1Q1Ogbk0bc3" data-title="MATLAB及其在理论物理学中的应用" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://sthinstitute.github.io/matlabapp-theoryphy/" data-id="cuidgaz79QDCk8eyC2XYA0Jdb" data-title="MATLAB及其在理论物理学中的应用" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -953,26 +956,27 @@ V(x)=
   </div>
 
   
-<!-- 作者模块 -->
-<div class="widget">
-  <h3 class="widget-title">作者</h3>
-  <div class="widget-content">
-    <ul style="list-style: none; padding-left: 0; margin: 0;">
-      
-      
+  <!-- 作者模块 -->
+  <div class="widget-wrap">
+    <h3 class="widget-title">作者</h3>
+    <div class="widget">
+      <ul style="list-style: none; padding-left: 0; margin: 0;">
         
-          <li style="padding: 2px 0;">
-            <a href="/authors/RGoH" style="font-size: 13px; color: #666;">
-              RGoH
-              <span style="color: #bbb; font-size: 12px; margin-left: 5px;">(6)</span>
-            </a>
-          </li>
         
-      
-    </ul>
+          
+            <li style="padding: 2px 0;">
+              <a href="/authors/RGoH" style="font-size: 13px; color: #666;">
+                RGoH
+                <span style="color: #bbb; font-size: 12px; margin-left: 5px;">(6)</span>
+              </a>
+            </li>
+          
+        
+      </ul>
+    </div>
   </div>
-</div>  
 </aside>
+
         
       </div>
       <footer id="footer">

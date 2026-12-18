@@ -25,7 +25,8 @@
     });
   });
 
-  $('.search-form-input').on('blur', function(){
+  $('.search-form-input').on('blur', function(e){
+    if (e.relatedTarget && $(e.relatedTarget).closest('.search-form').length) return;
     startSearchAnim();
     $searchWrap.removeClass('on');
     stopSearchAnim();

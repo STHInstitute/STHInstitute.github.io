@@ -36,8 +36,8 @@
 
   <!-- KaTeX -->
 <!-- KaTeX 直接渲染 HTML 中的公式 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     console.log('🔧 开始渲染 HTML 中的 KaTeX 公式...');
@@ -106,115 +106,82 @@
         <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
       </nav>
       <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://STHInstitute.github.io"></form>
+        <form action="/search/" method="get" accept-charset="UTF-8" class="search-form" role="search">
+          <input type="search" name="q" class="search-form-input" placeholder="搜索" aria-label="搜索">
+          <button type="submit" class="search-form-submit" aria-label="搜索"><i class="fa fa-search" aria-hidden="true"></i></button>
+        </form>
       </div>
     </div>
   </div>
 </header>
 
       <div class="outer">
-        <section id="main"><!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RGoH 的文章 - 天梯科学院</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #fafafa;
-      color: #333;
-      line-height: 1.6;
-      padding: 40px 20px;
-    }
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 40px 50px;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      color: #1a1a1a;
-      border-bottom: 3px solid #e8e8e8;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
-    h1 .author-name {
-      color: #0066cc;
-    }
-    .post-count {
-      font-size: 16px;
-      font-weight: 400;
-      color: #999;
-      margin-left: 12px;
-    }
-    .post-list {
-      list-style: none;
-      padding: 0;
-    }
-    .post-list li {
-      padding: 14px 0;
-      border-bottom: 1px solid #f0f0f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .post-list li:last-child {
-      border-bottom: none;
-    }
-    .post-list a {
-      font-size: 18px;
-      font-weight: 500;
-      color: #0066cc;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .post-list a:hover {
-      color: #004499;
-      text-decoration: underline;
-    }
-    .post-date {
-      font-size: 14px;
-      color: #aaa;
-      white-space: nowrap;
-      margin-left: 20px;
-    }
-    .back-link {
-      display: inline-block;
-      margin-top: 30px;
-      color: #888;
-      text-decoration: none;
-      font-size: 14px;
-      padding: 8px 16px;
-      border: 1px solid #e0e0e0;
-      border-radius: 6px;
-      transition: all 0.2s;
-    }
-    .back-link:hover {
-      background: #f5f5f5;
-      border-color: #ccc;
-    }
-    .empty-msg {
-      color: #999;
-      font-size: 16px;
-      padding: 20px 0;
-    }
-    @media (max-width: 600px) {
-      body { padding: 20px 12px; }
-      .container { padding: 24px 20px; }
-      .post-list li { flex-wrap: wrap; }
-      .post-date { margin-left: 0; margin-top: 4px; }
-    }
-  </style>
-</head>
-<body>
+        <section id="main">
+<style>
+  .author-page { margin: 30px 0; }
+  .author-page .container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+  .author-page h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    border-bottom: 3px solid #e8e8e8;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  .author-page h1 .author-name { color: #0066cc; }
+  .author-page .post-count {
+    font-size: 16px;
+    font-weight: 400;
+    color: #999;
+    margin-left: 12px;
+  }
+  .author-page .post-list { list-style: none; padding: 0; margin: 0; }
+  .author-page .post-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .author-page .post-list li:last-child { border-bottom: none; }
+  .author-page .post-list a {
+    font-size: 18px;
+    font-weight: 500;
+    color: #0066cc;
+    text-decoration: none;
+  }
+  .author-page .post-list a:hover { color: #004499; text-decoration: underline; }
+  .author-page .post-date {
+    font-size: 14px;
+    color: #aaa;
+    white-space: nowrap;
+    margin-left: 20px;
+  }
+  .author-page .back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+  }
+  .author-page .back-link:hover { background: #f5f5f5; border-color: #ccc; }
+  .author-page .empty-msg { color: #999; font-size: 16px; padding: 20px 0; }
+  @media (max-width: 600px) {
+    .author-page .container { padding: 24px 20px; }
+    .author-page .post-list li { flex-wrap: wrap; }
+    .author-page .post-date { margin-left: 0; margin-top: 4px; }
+  }
+</style>
+<div class="author-page">
   <div class="container">
-    
     <h1>
       <span class="author-name">RGoH</span>
       <span class="post-count">共 6 篇文章</span>
@@ -260,10 +227,10 @@
         
       </ul>
     
-    <a href="/authors" class="back-link">← 返回作者列表</a>
+    <a href="/authors/" class="back-link">← 返回作者列表</a>
   </div>
-</body>
-</html></section>
+</div>
+</section>
         
           <aside id="sidebar">
   
@@ -323,26 +290,27 @@
   </div>
 
   
-<!-- 作者模块 -->
-<div class="widget">
-  <h3 class="widget-title">作者</h3>
-  <div class="widget-content">
-    <ul style="list-style: none; padding-left: 0; margin: 0;">
-      
-      
+  <!-- 作者模块 -->
+  <div class="widget-wrap">
+    <h3 class="widget-title">作者</h3>
+    <div class="widget">
+      <ul style="list-style: none; padding-left: 0; margin: 0;">
         
-          <li style="padding: 2px 0;">
-            <a href="/authors/RGoH" style="font-size: 13px; color: #666;">
-              RGoH
-              <span style="color: #bbb; font-size: 12px; margin-left: 5px;">(6)</span>
-            </a>
-          </li>
         
-      
-    </ul>
+          
+            <li style="padding: 2px 0;">
+              <a href="/authors/RGoH" style="font-size: 13px; color: #666;">
+                RGoH
+                <span style="color: #bbb; font-size: 12px; margin-left: 5px;">(6)</span>
+              </a>
+            </li>
+          
+        
+      </ul>
+    </div>
   </div>
-</div>  
 </aside>
+
         
       </div>
       <footer id="footer">
